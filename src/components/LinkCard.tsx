@@ -2,10 +2,11 @@
 
 import type { LinkItem } from "@/data/profile";
 
-type Props = { link: LinkItem; count?: number };
+type Props = { link: LinkItem; count: number; onClick?: (id: string) => void };
 
-export default function LinkCard({ link, count }: Props) {
+export default function LinkCard({ link, count, onClick }: Props) {
   const recordClick = () => {
+    onClick?.(link.id);
     // sendBeacon은 페이지 이동 중에도 요청이 끊기지 않습니다.
     const body = JSON.stringify({ id: link.id });
     if (navigator.sendBeacon) {
@@ -26,7 +27,7 @@ export default function LinkCard({ link, count }: Props) {
       <span aria-hidden />
       <span className="text-center">{link.title}</span>
       <span className="justify-self-end text-xs font-normal text-stone-400 dark:text-stone-500">
-        {count !== undefined ? `${count}회` : ""}
+        {count}회
       </span>
     </a>
   );
