@@ -21,12 +21,13 @@ export default function LinkCard({ link, count }: Props) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={recordClick}
-      className="flex w-full items-center justify-between rounded-2xl border border-gray-200 bg-white px-5 py-4 font-medium shadow-sm transition hover:-translate-y-0.5 hover:shadow-md dark:border-gray-700 dark:bg-gray-800"
+      className="grid w-full grid-cols-[1fr_auto_1fr] items-center gap-3 rounded-3xl border border-white/70 bg-white/45 px-6 py-[18px] text-[15px] font-semibold shadow-[0_8px_30px_-12px_rgba(170,95,60,0.25)] backdrop-blur-xl transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-white/60 hover:shadow-[0_12px_34px_-12px_rgba(170,95,60,0.32)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 dark:border-white/10 dark:bg-white/5 dark:shadow-[0_8px_30px_-12px_rgba(0,0,0,0.6)] dark:hover:bg-white/10"
     >
-      <span>{link.title}</span>
-      {count !== undefined && (
-        <span className="text-xs text-gray-500 dark:text-gray-400">{count}회</span>
-      )}
+      <span aria-hidden />
+      <span className="text-center">{link.title}</span>
+      <span className="justify-self-end text-xs font-normal text-stone-400 dark:text-stone-500">
+        {count !== undefined ? `${count}회` : ""}
+      </span>
     </a>
   );
 }

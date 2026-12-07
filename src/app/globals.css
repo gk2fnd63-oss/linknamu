@@ -1,3 +1,45 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  body {
+    background: linear-gradient(160deg, #fffaf3 0%, #fff1e6 45%, #ffe2d1 100%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background: linear-gradient(160deg, #1f1a17 0%, #2a211c 50%, #33251e 100%);
+    background-attachment: fixed;
+  }
+
+  /* 글래스 카드 뒤로 은은하게 비치는 빛 번짐 장식 */
+  body::before,
+  body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    border-radius: 9999px;
+    filter: blur(80px);
+    pointer-events: none;
+  }
+  body::before {
+    top: -8rem;
+    left: -6rem;
+    width: 22rem;
+    height: 22rem;
+    background: rgba(255, 200, 160, 0.55);
+  }
+  body::after {
+    bottom: -10rem;
+    right: -8rem;
+    width: 26rem;
+    height: 26rem;
+    background: rgba(255, 170, 150, 0.4);
+  }
+  .dark body::before {
+    background: rgba(200, 120, 80, 0.18);
+  }
+  .dark body::after {
+    background: rgba(180, 90, 70, 0.16);
+  }
+}
